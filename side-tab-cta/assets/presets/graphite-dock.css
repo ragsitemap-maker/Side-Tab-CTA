@@ -1,0 +1,67 @@
+@layer stcta-design {
+.stcta--graphite-dock {
+  width: var(--stcta-preset-width);
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 10px 0 0 10px;
+  background: #25282d;
+  --theme-foreground: #fff;
+  --theme-rail-shadow: -6px 10px 28px #16171b25;
+  --theme-surface: #25282d;
+  --theme-surface-hover: #373b43;
+  --theme-hover-mix: white;
+}
+.stcta--graphite-dock .stcta__button {
+  display: flex;
+  align-items: center;
+  transition: background-color .18s, color .18s;
+  min-height: var(--stcta-buttonHeight, 78px);
+  flex-wrap: wrap;
+  padding: 19px min(9%, 17px);
+  gap: var(--stcta-contentGap, 14px);
+}
+.stcta--graphite-dock .stcta__button + .stcta__button { border-top: 1px solid #ffffff1c; }
+.stcta--graphite-dock .stcta__description { display: block; letter-spacing: .025em; --theme-description-color: var(--dock-description, #b7b9bf); }
+.stcta--graphite-dock .stcta__arrow { display: block; margin-left: auto; font-size: 19px; color: var(--dock-arrow, #afb2b9); transition: transform .18s; }
+.stcta--graphite-dock .stcta__icon { width: 23px; height: 23px; flex-basis: 23px; }
+.stcta--graphite-dock .stcta__copy { display: flex; flex-direction: column; gap: 4px; flex: 1 1 0; min-width: min(4ch, 100%); overflow-wrap: anywhere; }
+.stcta--graphite-dock .stcta__label { white-space: normal; }
+.stcta--graphite-dock .stcta__arrow::after { content: "↗"; }
+/* Derive secondary ink from the configured resting palette throughout the transition. */
+.stcta--graphite-dock:is([data-style~="background"], [data-style~="foreground"]) .stcta__button,
+.stcta--graphite-dock .stcta__button:is([data-style~="background"], [data-style~="foreground"]) {
+  --dock-description: color-mix(in srgb, var(--stcta-foreground, white) 68%, var(--stcta-background, #25282d));
+  --dock-arrow: color-mix(in srgb, var(--stcta-foreground, white) 64%, var(--stcta-background, #25282d));
+}
+.stcta--graphite-dock .stcta__button[data-style~="detailColor"] .stcta__description {
+  --theme-description-color: color-mix(in srgb, var(--stcta-detailColor) 81%, transparent);
+}
+.stcta--graphite-dock .stcta__button[data-style~="detailColor"] .stcta__arrow { color: var(--stcta-detailColor); }
+.stcta--graphite-dock .stcta__button:hover .stcta__arrow { transform: translate(2px,-2px); }
+@media (max-width: 640px) {
+  .stcta--graphite-dock .stcta__button { min-height: var(--stcta-buttonHeight, 70px); padding: 15px min(9%, 13px); gap: var(--stcta-contentGap, 11px); }
+  .stcta--graphite-dock .stcta__icon { width: 21px; height: 21px; flex-basis: 21px; }
+  .stcta--graphite-dock .stcta__arrow { display: none; }
+}
+@media (max-height: 420px) {
+  .stcta--graphite-dock .stcta__button { min-height: var(--stcta-buttonHeight, 60px); padding-block: 10px; }
+  .stcta--graphite-dock .stcta__description { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stcta--graphite-dock[data-stcta-entry="exiting"] {
+    animation: stcta-exit-graphite-dock 200ms ease-in both;
+  }
+  @keyframes stcta-exit-graphite-dock {
+    from { translate: 0 0; opacity: 1; }
+    to { translate: 0 10px; opacity: 0; }
+  }
+  .stcta--graphite-dock[data-stcta-entry="shown"] {
+    animation: stcta-entry-graphite-dock 260ms ease-out;
+  }
+  @keyframes stcta-entry-graphite-dock {
+    from { translate: 0 10px; opacity: 0; }
+    to { translate: 0 0; opacity: 1; }
+  }
+}
+}

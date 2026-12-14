@@ -1,0 +1,21 @@
+@layer stcta-design {
+/* Media always occupies the single v1 icon slot. */
+:where(.stcta .stcta__icon) { position: relative; }
+.stcta .stcta__icon { aspect-ratio: 1; }
+.stcta .stcta__icon > :is(svg, img, dotlottie-wc) { display: block; width: 100%; height: 100%; object-fit: contain; max-width: none; }
+.stcta .stcta__icon > dotlottie-wc { position: absolute; inset: 0; opacity: 0; }
+.stcta .stcta__icon.is-playing > svg { visibility: hidden; }
+.stcta .stcta__icon.is-playing > dotlottie-wc { opacity: 1; }
+.stcta[data-style~="labelFontWeight"] .stcta__label,
+.stcta .stcta__button[data-style~="labelFontWeight"] .stcta__label { font-weight: var(--stcta-labelFontWeight); }
+.stcta[data-style~="descriptionFontWeight"] .stcta__description,
+.stcta .stcta__button[data-style~="descriptionFontWeight"] .stcta__description { font-weight: var(--stcta-descriptionFontWeight); }
+.stcta[data-style~="iconSize"] .stcta__icon,
+.stcta .stcta__button[data-style~="iconSize"] .stcta__icon { width: var(--stcta-iconSize); max-width: 100%; height: var(--stcta-iconSize); flex-basis: var(--stcta-iconSize); }
+.stcta[data-style~="buttonWidth"] { width: min(var(--stcta-buttonWidth), var(--stcta-available-width)); }
+.stcta[data-style~="buttonGap"] { row-gap: var(--stcta-buttonGap); }
+.stcta[data-style~="radius"], .stcta[data-style~="radius"] .stcta__button:first-child { border-top-left-radius: var(--stcta-radius); }
+.stcta[data-style~="radius"], .stcta[data-style~="radius"] .stcta__button:last-child { border-bottom-left-radius: var(--stcta-radius); }
+.stcta { right: var(--stcta-offset, 0); top: clamp(min(50vh, var(--stcta-half-height, 0px)), var(--stcta-position, 50%), max(50vh, 100% - var(--stcta-half-height, 0px))); }
+.stcta[data-scroll] { top: 50%; max-height: 96vh; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; }
+}

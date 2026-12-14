@@ -1,0 +1,55 @@
+@layer stcta-design {
+.stcta--red-rail {
+  width: var(--stcta-preset-width);
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 14px 0 0 14px;
+  background: var(--stcta-background, var(--stcta-red));
+  --theme-foreground: #fff;
+  --theme-rail-shadow: -5px 8px 24px color-mix(in srgb, var(--stcta-background, #94001d) 12.5%, transparent);
+  --theme-surface: var(--stcta-red);
+  --theme-surface-hover: #ac0023;
+  --theme-hover-mix: black;
+}
+:where(.stcta--red-rail) :is(.stcta__description, .stcta__arrow) { display: none; }
+.stcta--red-rail .stcta__button {
+  display: flex;
+  align-items: center;
+  transition: background-color .18s, color .18s;
+  min-height: var(--stcta-buttonHeight, 92px);
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--stcta-contentGap, 10px);
+  padding: 15px 6px;
+}
+.stcta--red-rail .stcta__button + .stcta__button { border-top: 1px solid #ffffff40; }
+
+.stcta--red-rail .stcta__copy { max-width: 100%; }
+.stcta--red-rail .stcta__label { display: block; letter-spacing: .01em; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+@media (max-width: 640px) {
+  .stcta--red-rail { border-radius: 10px 0 0 10px; }
+  .stcta--red-rail .stcta__button { min-height: var(--stcta-buttonHeight, 76px); gap: var(--stcta-contentGap, 8px); padding: 12px 3px; }
+  .stcta--red-rail .stcta__icon { width: 23px; height: 23px; flex-basis: 23px; }
+}
+@media (max-height: 420px) {
+  .stcta--red-rail .stcta__button { min-height: var(--stcta-buttonHeight, 60px); padding-block: 8px; gap: var(--stcta-contentGap, 5px); }
+  .stcta--red-rail .stcta__icon { width: 20px; height: 20px; flex-basis: 20px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stcta--red-rail[data-stcta-entry="exiting"] {
+    animation: stcta-exit-red-rail 180ms ease-in both;
+  }
+  @keyframes stcta-exit-red-rail {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  .stcta--red-rail[data-stcta-entry="shown"] {
+    animation: stcta-entry-red-rail 220ms ease-out;
+  }
+  @keyframes stcta-entry-red-rail {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+}

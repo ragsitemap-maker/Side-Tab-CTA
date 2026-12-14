@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round">
+  <path d="m4 14 20-7 7 4v12l-20 7-7-4z" fill="#ecd6d9"/>
+  <path d="m4 14 7 4 20-7m-20 7v12"/>
+  <g class="stcta__front">
+    <path d="m6 11 23-8v15L6 26z" fill="#fffaf8"/>
+    <path d="m6 11 11 5 12-13M6 26l8-11m15 3-9-5"/>
+  </g>
+</svg>

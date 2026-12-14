@@ -1,0 +1,71 @@
+@layer stcta-design {
+/* The three open wireframes sit on a continuous drafting grid. */
+.stcta--edge-type {
+  width: var(--stcta-preset-width);
+  grid-template-columns: minmax(0, 1fr);
+  border-block: 1px solid #c39ca3;
+  border-left: 1px solid #c39ca3;
+  background-color: #fffaf8;
+  background-image: radial-gradient(circle, #d9cbd0 .65px, transparent .9px);
+  background-size: 6px 6px;
+  --theme-foreground: #282931;
+  --theme-surface-hover: #f9e6e9;
+  --theme-hover-foreground: #a30832;
+  --theme-hover-mix: white;
+}
+:where(.stcta--edge-type) :is(.stcta__description, .stcta__arrow) { display: none; }
+.stcta--edge-type .stcta__button {
+  display: flex;
+  align-items: center;
+  transition: background-color .18s, color .18s;
+  width: 100%;
+  min-height: var(--stcta-buttonHeight, 60px);
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--stcta-contentGap, 4px);
+}
+.stcta--edge-type .stcta__button + .stcta__button { border-top: 1px solid #ddcbd0; }
+.stcta--edge-type .stcta__button[data-style~="edgeColor"] { --theme-button-shadow: inset 3px 0 var(--stcta-edgeColor); }
+.stcta--edge-type .stcta__button::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: 4px;
+  height: 4px;
+  background: #cf123b;
+}
+.stcta--edge-type .stcta__icon {
+  color: var(--stcta-foreground, #a90630);
+  width: 31px;
+  height: 27px;
+  flex: 0 0 27px;
+  fill: none;
+  overflow: visible;
+}
+.stcta--edge-type .stcta__icon > svg { overflow: visible; }
+.stcta--edge-type .stcta__front { transition: transform .22s ease-out; }
+.stcta--edge-type .stcta__copy { max-width: 100%; }
+.stcta--edge-type .stcta__label { display: block; font-weight: 600; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+.stcta--edge-type .stcta__button:is(:hover,:focus-visible) {
+  & .stcta__icon { color: var(--stcta-hover-foreground, var(--stcta-foreground, #a90630)); }
+}
+.stcta--edge-type .stcta__button:is(:hover,:focus-visible) .stcta__front { transform: translate(1px,-3px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .stcta--edge-type[data-stcta-entry="exiting"] {
+    animation: stcta-exit-edge-type 200ms ease-in both;
+  }
+  @keyframes stcta-exit-edge-type {
+    from { clip-path: inset(0); }
+    to { clip-path: inset(0 0 100%); }
+  }
+  .stcta--edge-type[data-stcta-entry="shown"] {
+    animation: stcta-entry-edge-type 260ms ease-out;
+  }
+  @keyframes stcta-entry-edge-type {
+    from { clip-path: inset(0 0 100%); }
+    to { clip-path: inset(0); }
+  }
+}
+}

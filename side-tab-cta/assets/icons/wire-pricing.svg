@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round">
+  <path d="m3 20 15-7 15 7-15 8z" fill="#ecd6d9"/>
+  <path d="m3 16 15-7 15 7-15 8z" fill="#fffaf8"/>
+  <g class="stcta__front">
+    <path d="m3 12 15-7 15 7-15 8z" fill="#fff7f5"/>
+    <path d="m9 12 9-4 9 4-9 4z" opacity=".45"/>
+    <circle cx="18" cy="12" r="1.5" fill="currentColor"/>
+  </g>
+</svg>

@@ -1,0 +1,118 @@
+@layer stcta-design {
+/* The frame, scanning light and optics belong to this preset. */
+.stcta--pull-tab {
+  --closed-width: var(--stcta-preset-width);
+  --closed: min(var(--stcta-buttonWidth, var(--closed-width)), var(--stcta-available-width));
+  --sight-red: #ff4a59;
+  --theme-surface: #19212a;
+  --theme-surface-hover: #241c26;
+  --theme-hover-mix: white;
+  width: var(--closed);
+  grid-template-columns: 100%;
+  justify-items: end;
+  --theme-foreground: #f7faf9;
+}
+:where(.stcta--pull-tab) :is(.stcta__description, .stcta__arrow) { display: none; }
+.stcta--pull-tab .stcta__button {
+  display: flex;
+  align-items: center;
+  --sight-icon: var(--stcta-iconSize, 19px);
+  --sight-frame: calc(var(--sight-icon) + 11px);
+  --sight-center: calc(7px + var(--sight-frame) / 2);
+  width: min(var(--stcta-available-width), max(var(--closed), calc(var(--sight-frame) + 16px)));
+  min-height: max(var(--stcta-buttonHeight, 48px), calc(var(--sight-frame) + 8px));
+  justify-content: flex-end;
+  padding-right: min(100%, calc(13px + var(--sight-icon) + var(--stcta-contentGap, 14px)));
+  overflow: hidden;
+  --sight-shade: color-mix(in srgb, var(--stcta-background) 68%, black);
+  background-image: linear-gradient(110deg, var(--_surface), var(--sight-shade, #10161b));
+  border-right: 2px solid var(--stcta-edgeColor, #555d62);
+  interpolate-size: allow-keywords;
+  transition: width .21s cubic-bezier(.2,.75,.25,1), background-color .18s;
+}
+.stcta--pull-tab .stcta__button + .stcta__button { border-top: 1px solid #41494f; }
+.stcta--pull-tab .stcta__icon {
+  position: absolute; right: calc(var(--sight-center) + .5px); top: 50%; transform: translate(50%, -50%);
+  width: var(--sight-icon); height: var(--sight-icon);
+}
+.stcta--pull-tab .stcta__button::before {
+  --corner: linear-gradient(var(--sight-red) 0 0);
+  content: ""; position: absolute; right: var(--sight-center); top: 50%; transform: translate(50%,-50%);
+  width: var(--sight-frame); height: var(--sight-frame);
+  background: var(--corner) left top / 7px 1px, var(--corner) left top / 1px 7px,
+              var(--corner) right bottom / 7px 1px, var(--corner) right bottom / 1px 7px;
+  background-repeat: no-repeat; pointer-events: none;
+}
+.stcta--pull-tab .stcta__button::after {
+  content: ""; position: absolute; right: 7px; top: calc(50% - var(--sight-frame) / 2 - 1px);
+  top: round(calc(50% - var(--sight-frame) / 2 - 1px), 1px);
+  width: var(--sight-frame); height: 1px;
+  background: #ff6275; opacity: 0; pointer-events: none;
+}
+.stcta--pull-tab .stcta__copy { opacity: 0; min-width: 0; }
+.stcta--pull-tab .stcta__label { display: block; font-weight: 600; line-height: 1.15; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+@keyframes stcta-viewfinder-sweep {
+  0% { opacity: 0; transform: translateY(0); }
+  15%, 75% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(var(--sight-frame)); }
+}
+@media (min-width: 481px) and (hover: hover) and (pointer: fine) {
+  .stcta--pull-tab .stcta__button {
+    --text-end: calc(13px + var(--sight-icon) + var(--stcta-contentGap, 14px));
+    padding-right: min(var(--text-end), max(var(--closed) - 2px, var(--sight-frame) + 14px));
+    justify-content: center;
+  }
+  .stcta--pull-tab .stcta__copy {
+    flex: none;
+    /* Reserve the active edge in intrinsic sizing so leaving starts at the full open width. */
+    margin-left: 2px;
+    width: max-content;
+    --text-limit: max(0px, calc(var(--stcta-available-width) - var(--text-end) - 4px));
+    /* At the factory width, opening reveals a 158px key including its two borders. */
+    min-width: clamp(0px, calc(var(--closed) + 110px - var(--text-end) - 4px), var(--text-limit));
+    max-width: var(--text-limit);
+  }
+  .stcta--pull-tab .stcta__button:focus-visible,
+  .stcta--pull-tab:where(:not(:has(.stcta__button:focus-visible))) .stcta__button:hover {
+    width: max-content;
+    max-width: var(--stcta-available-width);
+    padding-right: var(--text-end);
+    --open-shade: color-mix(in srgb, var(--stcta-hover, var(--_hover-tint)) 68%, black);
+    border-left: 2px solid var(--sight-red);
+    background-image: linear-gradient(110deg, var(--_surface) 15%, var(--open-shade, #131a21) 70%);
+    & .stcta__copy { margin-left: 0; opacity: 1; }
+    &::after { animation: stcta-viewfinder-sweep .42s ease-out both; }
+  }
+}
+@media (max-width: 480px), (hover: none), (pointer: coarse) {
+  .stcta--pull-tab .stcta__button {
+    --sight-top: max(21px, calc(var(--sight-frame) / 2));
+    justify-content: center; --sight-center: 50%;
+    min-height: var(--stcta-buttonHeight, 57px);
+    padding: calc(var(--sight-top) + var(--sight-icon) / 2 + var(--stcta-contentGap, 6px)) 0 6px;
+  }
+  .stcta--pull-tab .stcta__copy { opacity: 1; max-width: 100%; }
+  .stcta--pull-tab .stcta__button::before, .stcta--pull-tab .stcta__icon { top: var(--sight-top); }
+}
+.stcta.stcta--pull-tab[data-scroll] { width: max-content; grid-template-columns: minmax(0,1fr); }
+@media (prefers-reduced-motion: reduce) {
+  .stcta--pull-tab .stcta__button::after { animation: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stcta--pull-tab[data-stcta-entry="exiting"] {
+    animation: stcta-exit-pull-tab 200ms ease-in both;
+  }
+  @keyframes stcta-exit-pull-tab {
+    from { clip-path: inset(0); }
+    to { clip-path: inset(0 0 0 100%); }
+  }
+  .stcta--pull-tab[data-stcta-entry="shown"] {
+    animation: stcta-entry-pull-tab 240ms ease-out;
+  }
+  @keyframes stcta-entry-pull-tab {
+    from { clip-path: inset(0 0 0 100%); }
+    to { clip-path: inset(0); }
+  }
+}
+}

@@ -1,0 +1,205 @@
+@layer stcta-design {
+@font-face {
+  font-family: "STCTA Contact Arrow";
+  src: url("../fonts/contact-arrow.woff2") format("woff2");
+  font-weight: 400;
+  unicode-range: U+21C0;
+}
+
+/* The collapsed row stays in flow so translated names determine its height. */
+.stcta--outline-slide {
+  --closed-width: var(--stcta-preset-width);
+  --closed-left-radius: 14px;
+  --icon-size: 30px;
+  --row-height: 78px;
+  --extra-top: 5px;
+  --pad-y: 8px;
+  --pad-x: 2px;
+  --stack-gap: 6px;
+  --inline-gap: 8px;
+  --open-inset: 18px;
+  --arrow-size: 20px;
+  --slide: 260ms cubic-bezier(.3,0,.2,1);
+  --theme-surface: var(--stcta-red);
+  --theme-surface-hover: #ac0023;
+  --theme-hover-mix: black;
+  --theme-rail-shadow: -5px 8px 24px color-mix(in srgb, var(--stcta-background, #94001d) 12.5%, transparent);
+  --closed: min(var(--stcta-buttonWidth, var(--closed-width)), var(--stcta-available-width));
+  width: var(--closed);
+  grid-template-columns: 100%;
+  justify-items: end;
+  border-radius: var(--closed-left-radius) 6px 6px var(--closed-left-radius);
+  --theme-foreground: white;
+}
+:where(.stcta--outline-slide) :is(.stcta__description, .stcta__arrow) { display: none; }
+.stcta--outline-slide .stcta__button {
+  display: flex;
+  align-items: center;
+  transition: background-color .18s, color .18s;
+  width: var(--closed);
+  min-height: var(--stcta-buttonHeight, calc(var(--row-height) + var(--extra-top)));
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--stcta-contentGap, var(--stack-gap));
+  padding: calc(var(--pad-y) + var(--extra-top)) var(--pad-x) var(--pad-y);
+}
+.stcta--outline-slide .stcta__button:first-child { border-top-left-radius: inherit; border-top-right-radius: inherit; }
+.stcta--outline-slide .stcta__button:last-child { border-bottom-left-radius: inherit; border-bottom-right-radius: inherit; }
+.stcta--outline-slide .stcta__button + .stcta__button::before {
+  content: ""; position: absolute; top: 0; right: 0; width: var(--closed); height: 1px;
+  background: #ffffff40; pointer-events: none;
+}
+.stcta--outline-slide .stcta__icon {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  flex-basis: var(--icon-size);
+  transform: scaleX(1.06);
+}
+.stcta--outline-slide .stcta__icon:has(> svg:only-child) { width: max-content; aspect-ratio: auto; }
+.stcta--outline-slide .stcta__icon > svg:only-child { width: auto; }
+.stcta--outline-slide .stcta__copy { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.stcta--outline-slide .stcta__label {
+  white-space: normal; text-align: center;
+  line-height: var(--label-line, var(--stcta-label-line-height, 1.25));
+}
+@media (max-width: 640px) {
+  .stcta--outline-slide { --closed-left-radius: 10px; --icon-size: 25px; --row-height: 66px; --pad-y: 6px; --pad-x: 0px; }
+}
+@media (max-height: 420px) {
+  .stcta--outline-slide { --icon-size: 22px; --row-height: 58px; --pad-y: 4px; }
+}
+@media (min-width: 641px) and (hover: hover) and (pointer: fine) {
+  .stcta--outline-slide .stcta__button {
+    --icon: var(--stcta-iconSize, var(--icon-size));
+    --icon-column: calc(var(--icon) * 34 / 26);
+    --open-gap: var(--stcta-contentGap, var(--inline-gap));
+    --text-start: calc(var(--open-inset) + var(--icon-column) + var(--open-gap));
+    --text-end: calc(var(--open-inset) + var(--arrow-size) + var(--open-gap));
+    --closed-copy: max(0px, calc(var(--closed) - 2 * var(--pad-x)));
+    display: grid;
+    width: max-content;
+    min-width: var(--closed);
+    max-width: var(--stcta-available-width);
+    grid-template-columns: minmax(0, 0fr);
+    justify-content: start;
+    align-content: center;
+    gap: 0;
+    padding: calc(var(--pad-y) + var(--extra-top) / 2) var(--pad-x);
+    overflow: clip;
+    transition: grid-template-columns var(--slide), padding-left var(--slide), padding-right var(--slide),
+      background-color .2s, box-shadow .2s, border-radius .2s;
+  }
+  .stcta--outline-slide .stcta__copy {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+  }
+  .stcta--outline-slide :is(.stcta__label, .stcta__description) { grid-area: 1 / 1; }
+  /* The real label reserves room for the icon and any wrapped lines in both states. */
+  .stcta--outline-slide .stcta__label {
+    position: relative;
+    left: calc(var(--closed-copy) / 2);
+    width: max-content;
+    max-width: var(--closed-copy);
+    justify-self: start;
+    margin-right: calc(0px - var(--closed-copy));
+    translate: -50% calc(var(--extra-top) / 2);
+    transition: left var(--slide), translate var(--slide);
+    padding-top: calc(var(--icon) + var(--stcta-contentGap, var(--stack-gap)));
+  }
+  .stcta--outline-slide .stcta__icon {
+    position: absolute;
+    grid-row: 1 / 2;
+    left: 50%;
+    top: calc(var(--extra-top) / 2);
+    translate: -50% 0;
+    transition: left var(--slide), top var(--slide), translate var(--slide), transform-origin var(--slide);
+  }
+  .stcta--outline-slide .stcta__description {
+    display: block;
+    width: max-content;
+    max-width: max(0px, calc(var(--stcta-available-width) - var(--text-start) - var(--text-end)));
+    justify-self: start;
+    height: 0;
+    line-height: 1.25;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .16s;
+  }
+  .stcta--outline-slide .stcta__arrow {
+    display: flex;
+    position: absolute;
+    right: var(--open-inset);
+    top: 50%;
+    translate: 0 -50%;
+    font-size: var(--arrow-size);
+    line-height: 1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .16s;
+  }
+  .stcta--outline-slide .stcta__arrow::after {
+    content: "⇀";
+    font-family: "STCTA Contact Arrow", sans-serif;
+    display: inline-block;
+    transform: rotate(0deg);
+    transition: transform .25s ease;
+  }
+  /* Hover takes precedence while the pointer is on another row. */
+  .stcta--outline-slide .stcta__button:hover,
+  .stcta--outline-slide:where(:not(:has(.stcta__button:hover))) .stcta__button:focus-visible {
+    --theme-surface-hover: #25282d;
+    --theme-hover-shadow: -6px 6px 18px #16171b25;
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--text-start) var(--text-end);
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    &:hover { --theme-surface-hover: #373b43; }
+    &::before, & + .stcta__button::before { visibility: hidden; }
+    & .stcta__icon {
+      left: calc(var(--open-inset) + var(--icon-column));
+      top: 50%;
+      translate: -100% -50%;
+      transform-origin: right center;
+    }
+    & .stcta__label {
+      visibility: hidden;
+      left: 0;
+      translate: 0 calc((var(--icon) + var(--stcta-contentGap, var(--stack-gap))) / -2);
+    }
+    & .stcta__description { visibility: visible; height: auto; opacity: 1; }
+    & .stcta__arrow { opacity: 1; }
+  }
+  .stcta--outline-slide:where(:not(:has(.stcta__button:hover))) .stcta__button[data-style~="focusColor"]:focus-visible {
+    --_surface: var(--stcta-focusColor);
+  }
+}
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+  .stcta--outline-slide .stcta__button:hover .stcta__arrow::after,
+  .stcta--outline-slide:where(:not(:has(.stcta__button:hover))) .stcta__button:focus-visible .stcta__arrow::after {
+    transform: rotate(-45deg);
+  }
+}
+.stcta.stcta--outline-slide[data-scroll] { width: max-content; grid-template-columns: minmax(0,1fr); }
+@media (prefers-reduced-motion: reduce) {
+  .stcta--outline-slide .stcta__arrow::after { transition: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stcta--outline-slide[data-stcta-entry="exiting"] {
+    animation: stcta-exit-outline-slide 200ms ease-in both;
+  }
+  @keyframes stcta-exit-outline-slide {
+    from { translate: 0 0; opacity: 1; }
+    to { translate: 24px 0; opacity: 0; }
+  }
+  .stcta--outline-slide[data-stcta-entry="shown"] {
+    animation: stcta-entry-outline-slide 280ms ease-out;
+  }
+  @keyframes stcta-entry-outline-slide {
+    from { translate: 24px 0; opacity: 0; }
+    to { translate: 0 0; opacity: 1; }
+  }
+}
+}
